@@ -206,6 +206,7 @@ const renderWhoAmI = (container) => {
     ['Type', 'coding agent'],
     ['Developers', 'Zhejiang University × UIUC'],
     ['Domain', 'Computer Engineering'],
+    ['Fine-tuning', 'Microsoft Research · Systems Research Group (2026)'],
     ['Release', 'June 2027'],
     ['Status', 'still training'],
   ].forEach(([key, value]) => {
@@ -225,16 +226,7 @@ const renderWhoAmI = (container) => {
     createElement('span', 'file-description', 'Identity, capabilities, and deployment history')
   );
 
-  const trainingRecords = createElement('div', 'agent-file');
-  trainingRecords.append(createElement('span', 'skill-name', 'training-records/'));
-  const trainingTree = createElement('div', 'training-tree');
-  trainingTree.append(
-    createLink('├── uiuc-evaluation.pdf ↗', '../file/UIUC_Transcript.pdf'),
-    createLink('└── zju-evaluation.pdf ↗', '../file/ZJU_Transcript.pdf')
-  );
-  trainingRecords.append(trainingTree);
-
-  fileList.append(modelCard, trainingRecords);
+  fileList.append(modelCard);
   files.append(fileList);
   container.append(data, files);
 };
@@ -272,10 +264,11 @@ const renderEvaluations = (container) => {
     ['GLOBAL', 'TIME Person of the Year', '2006', 'https://time.com/6258607/you-time-person-of-the-year-2006/'],
     ['SPECIAL', 'Touching China Person of the Year · 感动中国人物', '2008', 'https://www.12371.cn/2013/08/23/ARTI1377223581442821.shtml'],
     ['VERIFIED', 'National Scholarship', '2024 · 2025'],
-    ['VERIFIED', "Dean's List · UIUC", '2024 · 2025'],
+    ['VERIFIED', 'Provincial Government Scholarship · Zhejiang', '2026'],
+    ['VERIFIED', "Dean's List · UIUC", '2025 · 2026'],
     ['GOLD', 'iGEM · iZJU-China', '2024'],
     ['MERIT', 'Mathematical Contest in Modeling', '2024'],
-    ['FIRST', 'Scholarship for Academic Excellence', '2024'],
+    ['FIRST', 'Scholarship for Academic Excellence', '2024 · 2026'],
   ];
   const list = createElement('div', 'eval-list');
 
@@ -290,7 +283,7 @@ const renderEvaluations = (container) => {
     list.append(entry);
   });
 
-  container.append(list, createElement('p', 'eval-summary', '7 evaluations passed.'));
+  container.append(list, createElement('p', 'eval-summary', `${evaluations.length} evaluations passed.`));
 };
 
 const renderTraceRoute = (container) => {
@@ -333,11 +326,10 @@ const renderTraceRoute = (container) => {
 const renderSkills = (container) => {
   container.append(createElement('div', 'output-title', 'INSTALLED CAPABILITIES'));
   const skills = [
-    ['systems', 'C · RISC-V · FPGA · SystemVerilog · Assembly · QEMU', 'boots and synthesizes'],
+    ['systems', 'C · RISC-V · FPGA · SystemVerilog · Assembly · QEMU · Kubernetes', 'boots and synthesizes'],
     ['acceleration', 'CUDA · Nsight Compute · Nsight Systems', 'can optimize it; cannot afford it', true],
     ['databases', 'MySQL · GCP · transactions', 'ACID compliant'],
     ['computing', 'Python · MATLAB · modeling', 'operational'],
-    ['AI research', 'graphs · LLMs · in-context learning', 'training'],
     ['writing', 'papers · reports · documentation', 'under review'],
     ['deadlines', 'panic · caffeine · optimism', 'overclocked'],
   ];
@@ -367,7 +359,7 @@ const renderSkills = (container) => {
 
   const summary = createElement('div', 'skills-summary');
   appendParagraphs(summary, [
-    '7 capabilities installed.',
+    `${skills.length} capabilities installed.`,
     'Warranty void after graduation.',
   ]);
   container.append(list, summary);

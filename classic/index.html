@@ -316,13 +316,16 @@
 
         .paper-thumb {
             flex-shrink: 0;
-            width: 190px;
+            width: 230px;
+            align-self: stretch;
             border-radius: 6px;
             overflow: hidden;
             border: 1px solid var(--border);
         }
 
-        .paper-thumb img { width: 100%; height: auto; display: block; }
+        .paper-thumb { background: #fff; }
+        .paper-thumb a { display: block; height: 100%; }
+        .paper-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
         .paper-title {
             font-size: 1.03rem;
@@ -375,6 +378,60 @@
 
         .paper-link:hover { background: var(--primary-lighter); color: var(--primary-dark); }
 
+        /* ── Replay thumbnail (MSRA card): a cause tree verified node by node ── */
+        .replay-thumb {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0.8rem 0.6rem;
+            background: var(--primary-pale);
+        }
+
+        .replay-head {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .replay-tree { width: 100%; height: auto; display: block; overflow: visible; }
+
+        .replay-tree line { stroke: #9ca3af; stroke-width: 1.6; opacity: 0; transition: opacity 0.3s, stroke 0.3s; }
+        .replay-tree line.e-show { opacity: 1; stroke-dasharray: 3 3; }
+        .replay-tree line.e-ok   { opacity: 1; stroke: #2d6a4f; stroke-width: 2.2; }
+        .replay-tree line.e-bad  { opacity: 0.6; stroke: #dc2626; stroke-dasharray: 3 3; }
+
+        .replay-tree .node { opacity: 0; transition: opacity 0.3s; }
+        .replay-tree .node circle, .replay-tree .node rect {
+            fill: #e5e7eb; stroke: #9ca3af; stroke-width: 1.6;
+            transition: fill 0.3s, stroke 0.3s;
+        }
+        .replay-tree .node text { font-size: 10px; font-weight: 600; fill: #6b7280; text-anchor: middle; dominant-baseline: central; }
+        .replay-tree .node.n-pending, .replay-tree .node.n-ok, .replay-tree .node.n-bad { opacity: 1; }
+        .replay-tree .node.n-ok circle, .replay-tree .node.n-ok rect { fill: #b7e4c7; stroke: #2d6a4f; }
+        .replay-tree .node.n-ok text { fill: var(--primary-dark); }
+        .replay-tree .node.n-bad { opacity: 0.75; }
+        .replay-tree .node.n-bad circle { fill: #fee2e2; stroke: #dc2626; }
+
+        .replay-tree .node text.mark { font-size: 12px; font-weight: 700; text-anchor: start; opacity: 0; transition: opacity 0.3s; }
+        .replay-tree .node text.mark.ok  { fill: #2d6a4f; }
+        .replay-tree .node text.mark.bad { fill: #dc2626; }
+        .replay-tree .node.n-ok text.mark.ok, .replay-tree .node.n-bad text.mark.bad { opacity: 1; }
+
+        .replay-legend {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 0.35rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .replay-legend .ok  { color: #2d6a4f; }
+        .replay-legend .bad { color: #dc2626; }
+
         /* ── Simple List (competition / work / projects) ── */
         .simple-list { display: flex; flex-direction: column; gap: 0.9rem; }
 
@@ -405,6 +462,13 @@
             color: var(--text-muted);
             margin-top: 0.18rem;
             line-height: 1.5;
+        }
+
+        .simple-meta {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 0.15rem;
         }
 
         .simple-links { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.45rem; }
@@ -459,70 +523,12 @@
             background: var(--bg);
             border-radius: 9px;
             border-left: 3px solid var(--primary-light);
-            transition: background 0.18s, transform 0.18s;
         }
 
-        .award-item:hover { background: var(--primary-pale); transform: translateX(4px); }
+        #awards.section-card:hover { box-shadow: var(--shadow); }
         .award-icon { color: var(--gold); font-size: 0.95rem; margin-top: 3px; flex-shrink: 0; }
         .award-name { font-weight: 600; color: var(--primary-dark); font-size: 0.92rem; }
         .award-org  { color: var(--text-muted); font-size: 0.855rem; margin-top: 0.1rem; }
-
-        /* ── Blog Cards ── */
-        .blog-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-
-        .blog-card {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            padding: 0.9rem 1.3rem;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            text-decoration: none;
-            color: var(--text);
-            min-width: 200px;
-            transition: all 0.2s;
-        }
-
-        .blog-card:hover {
-            background: var(--primary-pale);
-            border-color: var(--primary-lighter);
-            color: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow);
-        }
-
-        .blog-card-icon {
-            width: 38px;
-            height: 38px;
-            background: var(--primary-pale);
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1rem;
-            flex-shrink: 0;
-        }
-
-        .blog-card-label { font-weight: 600; font-size: 0.925rem; }
-        .blog-card-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 1px; }
-
-        /* ── Publications empty ── */
-        .pubs-empty {
-            text-align: center;
-            padding: 2rem 1rem;
-            color: var(--text-muted);
-            font-style: italic;
-            font-size: 0.94rem;
-        }
-
-        .pubs-empty i {
-            font-size: 1.6rem;
-            color: var(--primary-lighter);
-            display: block;
-            margin-bottom: 0.5rem;
-        }
 
         /* ── Back to top ── */
         #back-to-top {
@@ -625,6 +631,7 @@
             .edu-item, .simple-item { flex-direction: column; gap: 0.25rem; }
             .paper-card { flex-direction: column; }
             .paper-thumb { width: 100%; }
+            .paper-thumb img { height: auto; }
             .nav-toggle { display: flex; }
             .nav-links {
                 display: none;
@@ -654,8 +661,6 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#teaching">Teaching</a></li>
         <li><a href="#life">Life</a></li>
-        <li><a href="#blog">Blog</a></li>
-        <li><a href="#publications">Publications</a></li>
     </ul>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
         <i class="fas fa-bars"></i>
@@ -682,7 +687,6 @@
             </div>
             <div class="hero-links">
                 <a href="../file/CV.pdf" target="_blank"><i class="fas fa-file-pdf"></i> CV</a>
-                <a href="../file/UIUC_Transcript.pdf" target="_blank"><i class="fas fa-scroll"></i> Transcript</a>
             </div>
         </div>
     </div>
@@ -752,7 +756,7 @@
                 <i class="fas fa-trophy award-icon"></i>
                 <div>
                     <div class="award-name">Dean's List</div>
-                    <div class="award-org">University of Illinois at Urbana-Champaign, 2024 &amp; 2025</div>
+                    <div class="award-org">University of Illinois at Urbana-Champaign, 2025 &amp; 2026</div>
                 </div>
             </li>
             <li class="award-item">
@@ -760,6 +764,13 @@
                 <div>
                     <div class="award-name">National Scholarship</div>
                     <div class="award-org">Ministry of Education of People's Republic of China, 2024 &amp; 2025</div>
+                </div>
+            </li>
+            <li class="award-item">
+                <i class="fas fa-medal award-icon"></i>
+                <div>
+                    <div class="award-name">Provincial Government Scholarship</div>
+                    <div class="award-org">Zhejiang Province, 2026</div>
                 </div>
             </li>
             <li class="award-item">
@@ -773,7 +784,7 @@
                 <i class="fas fa-graduation-cap award-icon"></i>
                 <div>
                     <div class="award-name">First Prize Scholarship for Academic Excellence</div>
-                    <div class="award-org">ZJU-UIUC Institute, 2024</div>
+                    <div class="award-org">ZJU-UIUC Institute, 2024 &amp; 2026</div>
                 </div>
             </li>
             <li class="award-item">
@@ -792,9 +803,42 @@
             <span class="section-icon"><i class="fas fa-flask"></i></span>
             Research
         </h2>
+        <div class="paper-card" style="margin-bottom: 1.1rem;">
+            <div class="paper-thumb replay-thumb" id="msra-replay" aria-hidden="true">
+                <div class="replay-head">▶ Replay</div>
+                <svg class="replay-tree" viewBox="0 0 200 250">
+                    <line data-id="R-A" x1="100" y1="38" x2="62" y2="80"/>
+                    <line data-id="R-B" x1="100" y1="38" x2="140" y2="80"/>
+                    <line data-id="A-C" x1="62" y1="80" x2="36" y2="132"/>
+                    <line data-id="A-D" x1="62" y1="80" x2="90" y2="132"/>
+                    <line data-id="D-E" x1="90" y1="132" x2="68" y2="184"/>
+                    <line data-id="D-H" x1="90" y1="132" x2="120" y2="184"/>
+                    <line data-id="E-F" x1="68" y1="184" x2="100" y2="218"/>
+                    <g class="node" data-id="R"><rect x="48" y="12" width="104" height="26" rx="13"/><text x="100" y="25">🐛 root cause</text><text class="mark ok" x="157" y="25">✓</text></g>
+                    <g class="node" data-id="A"><circle cx="62" cy="80" r="9"/><text class="mark ok" x="75" y="80">✓</text><text class="mark bad" x="75" y="80">✗</text></g>
+                    <g class="node" data-id="B"><circle cx="140" cy="80" r="9"/><text class="mark ok" x="153" y="80">✓</text><text class="mark bad" x="153" y="80">✗</text></g>
+                    <g class="node" data-id="C"><circle cx="36" cy="132" r="9"/><text class="mark ok" x="49" y="132">✓</text><text class="mark bad" x="49" y="132">✗</text></g>
+                    <g class="node" data-id="D"><circle cx="90" cy="132" r="9"/><text class="mark ok" x="103" y="132">✓</text><text class="mark bad" x="103" y="132">✗</text></g>
+                    <g class="node" data-id="E"><circle cx="68" cy="184" r="9"/><text class="mark ok" x="81" y="184">✓</text><text class="mark bad" x="81" y="184">✗</text></g>
+                    <g class="node" data-id="H"><circle cx="120" cy="184" r="9"/><text class="mark ok" x="133" y="184">✓</text><text class="mark bad" x="133" y="184">✗</text></g>
+                    <g class="node" data-id="F"><rect x="38" y="218" width="124" height="26" rx="13"/><text x="100" y="231">💥 observed failure</text><text class="mark ok" x="167" y="231">✓</text></g>
+                </svg>
+                <div class="replay-legend"><span class="ok">✓ verified</span><span class="bad">✗ disproven</span></div>
+            </div>
+            <div>
+                <div class="paper-title">Research Intern @ Microsoft Research</div>
+                <div class="paper-authors">Systems Research Group &nbsp;·&nbsp; Mentor: Chieh-Jan Mike Liang</div>
+                <span class="paper-venue">May – Aug 2026</span>
+                <div class="paper-abstract">
+                    SRE agents are getting pretty good at diagnosing broken systems, but sometimes they're confidently wrong (&gt;﹏&lt;)
+                    So I built a framework that makes an agent show its work: connect the root cause to the failure step by step, with evidence for every link. No evidence, no credit!
+                    When there are several suspects, it compares them two at a time to find the real culprit 👀
+                </div>
+            </div>
+        </div>
         <div class="paper-card">
             <div class="paper-thumb">
-                <img src="../docs/model2.png" alt="ContextG model diagram">
+                <a href="../docs/model2.png" target="_blank" title="Click to enlarge"><img src="../docs/model2.png" alt="ContextG model diagram"></a>
             </div>
             <div>
                 <div class="paper-title">Can Inherent Graph Structure Enhance In-Context Learning?</div>
@@ -807,7 +851,7 @@
                     One of the most important experiences of my life — it ignited my passion for research and made me rethink my future plans!
                     We propose ContextG, the first framework to introduce graph structures into ICL.
                     By modeling structural relationships among examples and test queries,
-                    ContextG enhances LLM reasoning while improving efficiency.
+                    ContextG enhances reasoning while improving efficiency.
                 </div>
                 <div class="paper-links">
                     <a class="paper-link" href="https://gooosy.github.io/docs/660_Can_Inherent_Graph_Structu.pdf" target="_blank">
@@ -825,6 +869,27 @@
             Projects
         </h2>
         <div class="simple-list">
+            <div class="simple-item">
+                <div class="simple-left">
+                    <div class="simple-title">Land.io: Dual-FPGA Territory Capture Game <span class="course-badge">ECE385</span></div>
+                    <div class="simple-meta">M(aster)S(lave)ECE team &nbsp;·&nbsp; UIUC, 2026 &nbsp;·&nbsp; 🎉 Top 3 final project, won an Urbana FPGA board!</div>
+                    <div class="simple-sub">Two-player game on two FPGA boards, kept in sync by our own SPI protocol and deterministic lockstep.</div>
+                    <div class="simple-links">
+                        <a class="simple-link" href="../docs/Landio.pdf" target="_blank"><i class="fas fa-file-alt"></i> Report</a>
+                    </div>
+                </div>
+                <div class="simple-date">Spring 2026</div>
+            </div>
+            <div class="simple-item">
+                <div class="simple-left">
+                    <div class="simple-title">Autonomous Drone Racing <span class="course-badge">ECE484</span></div>
+                    <div class="simple-sub">ROS 2 stack with PID control and gate-aware planning that flies a Crazyflie through racing gates by itself. 3rd place in the racing competition!</div>
+                    <div class="simple-links">
+                        <a class="simple-link" href="https://safeautonomy-illinois-students.github.io/project-site-safeset2-0/" target="_blank"><i class="fas fa-globe"></i> Project Website</a>
+                    </div>
+                </div>
+                <div class="simple-date">Spring 2026</div>
+            </div>
             <div class="simple-item">
                 <div class="simple-left">
                     <div class="simple-title">RISC-V Operating System Kernel <span class="course-badge">ECE391</span></div>
@@ -942,43 +1007,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Blog -->
-    <section class="section-card fade-in" id="blog">
-        <h2 class="section-title">
-            <span class="section-icon"><i class="fas fa-pen-nib"></i></span>
-            Blog
-        </h2>
-        <div class="blog-links">
-            <a href="https://blog.csdn.net/CinderGirl" target="_blank" class="blog-card">
-                <div class="blog-card-icon"><i class="fas fa-code"></i></div>
-                <div>
-                    <div class="blog-card-label">CSDN Blog</div>
-                    <div class="blog-card-sub">Technical articles &amp; research reflections</div>
-                </div>
-            </a>
-            <a href="https://gooosy.github.io/Mywiki/" target="_blank" class="blog-card">
-                <div class="blog-card-icon"><i class="fas fa-book-open"></i></div>
-                <div>
-                    <div class="blog-card-label">My Wiki</div>
-                    <div class="blog-card-sub">Personal knowledge base</div>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- Publications -->
-    <section class="section-card fade-in" id="publications">
-        <h2 class="section-title">
-            <span class="section-icon"><i class="fas fa-book"></i></span>
-            Publications
-        </h2>
-        <div class="pubs-empty">
-            <i class="fas fa-hourglass-half"></i>
-            Working hard on it... stay tuned! (⁎⁍̴̛ᴗ⁍̴̛⁎)
-        </div>
-    </section>
-
 </main>
 
 <footer class="site-footer">
@@ -996,6 +1024,58 @@
 </button>
 
 <script src="../js/main.js"></script>
+
+<!-- MSRA replay: a cause tree grows node by node; grey = unverified, green = verified, red = disproven. -->
+<script>
+(() => {
+    const tree = document.querySelector('#msra-replay .replay-tree');
+    if (!tree) return;
+    const parts = {};
+    tree.querySelectorAll('[data-id]').forEach((el) => {
+        parts[el.dataset.id] = { el, base: el.getAttribute('class') || '' };
+    });
+    const set = (id, state) => {
+        const { el, base } = parts[id];
+        el.setAttribute('class', `${base} ${state}`.trim());
+    };
+    const reset = () => Object.keys(parts).forEach((id) => set(id, ''));
+
+    // [tick, id, state]; one tick = 650 ms
+    const timeline = [
+        [1, 'R', 'n-pending'], [2, 'R', 'n-ok'],
+        [3, 'R-A', 'e-show'], [3, 'A', 'n-pending'], [3, 'R-B', 'e-show'], [3, 'B', 'n-pending'],
+        [4, 'A', 'n-ok'], [4, 'R-A', 'e-ok'],
+        [5, 'B', 'n-bad'], [5, 'R-B', 'e-bad'],
+        [6, 'A-C', 'e-show'], [6, 'C', 'n-pending'], [6, 'A-D', 'e-show'], [6, 'D', 'n-pending'],
+        [7, 'C', 'n-bad'], [7, 'A-C', 'e-bad'],
+        [8, 'D', 'n-ok'], [8, 'A-D', 'e-ok'],
+        [9, 'D-E', 'e-show'], [9, 'E', 'n-pending'], [9, 'D-H', 'e-show'], [9, 'H', 'n-pending'],
+        [10, 'H', 'n-bad'], [10, 'D-H', 'e-bad'],
+        [11, 'E', 'n-ok'], [11, 'D-E', 'e-ok'],
+        [12, 'E-F', 'e-show'], [12, 'F', 'n-pending'],
+        [13, 'F', 'n-ok'], [13, 'E-F', 'e-ok'],
+    ];
+    const lastTick = 20;
+
+    const showFinal = () => {
+        let last = {};
+        timeline.forEach(([, id, state]) => { last[id] = state; });
+        Object.entries(last).forEach(([id, state]) => set(id, state));
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        showFinal();
+        return;
+    }
+
+    let tick = 0;
+    setInterval(() => {
+        tick = tick >= lastTick ? 0 : tick + 1;
+        if (tick === 0) { reset(); return; }
+        timeline.filter(([t]) => t === tick).forEach(([, id, state]) => set(id, state));
+    }, 650);
+})();
+</script>
 
 <!-- amCharts 5 Travel Map -->
 <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
